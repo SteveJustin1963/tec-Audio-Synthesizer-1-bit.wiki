@@ -12,6 +12,12 @@ Another method involves employing fast arpeggios. By playing notes in rapid succ
 
 Both of these methods exploit the limitations of our perception to create the impression of polyphonic sounds using rectangular wave trains.
 
+
+`poly.c code, we define the sample rate, amplitude, frequencies of the two tones (440Hz and 660Hz), and the interleaving ratio. The `generatePolyphonicSound` function generates the polyphonic sound by iterating over the samples and calculating the amplitude based on the interleaving method. The resulting waveform is written to the standard output.
+
+The `main` function sets the duration of the polyphonic sound and calls the `generatePolyphonicSound` function. You can modify the parameters and experiment with different frequencies, durations, and interleaving ratios to create different polyphonic sounds using the pulse interleaving method. Here's an example of C code that demonstrates the pulse interleaving method for generating polyphonic sounds using rectangular wave trains:
+
+
 ## PFM, or Pulse Frequency Modulation, 
 is a modulation technique that involves altering the instantaneous frequency of individual pulses based on the current amplitude of the analog signal. In PFM, the pulse width remains constant while the frequency of the pulses is adjusted.
 
@@ -19,12 +25,25 @@ The modulation process in PFM is achieved by varying the time interval between s
 
 By changing the frequency of the pulses while maintaining a constant pulse width, PFM allows for the representation of different amplitudes of the analog signal. This modulation technique is particularly useful in situations where it is desirable to keep the pulse width consistent, while dynamically adjusting the frequency to encode varying signal amplitudes. 
 
+Here's an example `pfm.c` C code that demonstrates Pulse Frequency Modulation (PFM): In this code, we define the sample rate, carrier frequency, modulation factor, and amplitude of the PFM signal. The generatePFMSignal function generates the PFM signal by iterating over the samples and calculating the frequency, period, and width of the pulses based on the modulation factor and the current amplitude of the analog signal. The resulting waveform is written to the standard output.
+
+The main function sets the duration of the PFM signal and calls the generatePFMSignal function. You can modify the parameters and experiment with different carrier frequencies, modulation factors, durations, and amplitudes to create different PFM signals.
+
+
 ## PWM, or Pulse Width Modulation, 
 is a modulation technique that involves maintaining a constant frequency of pulses while modulating their width. In PWM, the duration or width of the pulses is adjusted according to the amplitude of the analog signal being encoded.
 
 In PWM, the frequency of the pulses remains fixed, meaning that the time interval between successive pulses remains consistent. However, the width of each pulse is modulated based on the instantaneous amplitude of the analog signal. Higher amplitudes result in wider pulses, while lower amplitudes correspond to narrower pulses.
 
 By varying the pulse width while keeping the frequency constant, PWM allows for the representation of different signal amplitudes. This modulation technique is commonly used in various applications, such as controlling the speed of motors, regulating the intensity of LED lights, and audio signal synthesis.
+
+If you don't have a dedicated PWM circuit and need to simulate PWM using a single port on a microcontroller, you can use a software-based approach called software PWM. Here's an example of C code that demonstrates software `PWM.c` In this code, the `setupPWM` function sets the PWM output pin as an output. The `setPWMDutyCycle` function takes a duty cycle value ranging from 0 to 255 (adjust the divisor as needed to match your desired PWM range) and calculates the "ON" and "OFF" times based on the duty cycle.
+
+Inside the `setPWMDutyCycle` function, the PWM output pin is toggled "ON" for the calculated "ON" time and "OFF" for the calculated "OFF" time using the `_delay_ms` function.
+
+In the `main` function, the duty cycle is gradually increased from 0 to 255 and then decreased back to 0, simulating the PWM effect using software-based timing.
+
+Please note that software PWM may not provide the same level of precision and accuracy as hardware PWM, but it can still be effective for simulating PWM when hardware resources are limited.
 
 ## PPM, or Pulse Position Modulation, 
 is a modulation technique where the position of a pulse is varied within a constant time slot to represent different signal values. In PPM, the timing or position of the pulses is adjusted based on the amplitude or value of the analog signal being encoded.
