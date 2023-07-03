@@ -5,19 +5,68 @@ The main difference between a PC and our speaker is that a PC can use a programm
 
 When one square is 50µs wide, so the leaning slope of the wave is somewhere around 10µs wide. That's 1/100,000 of a second. This means that the width of the pulse is only 1/100,000th of a second. This is incredibly fast, and explains why the pulse looks more like a triangle than a rectangle. The reason the pulse looks more like a triangle at higher frequencies is because the width of the pulse is so small compared to the wavelength of the sound that it starts to distort the shape of the pulse.
 
-To achieve polyphony...to play multiple notes either be in high or in low state not altogether (high state + high state = also high state).  so switch between low-register melody and high-register melody frequently enough to create the impression of two separate melodies, but not frequently enough for our brain to be cheated into thinking each of these melodies is contiguous. Another method is fast arpeggios ...cheat our brain to accept notes are played at the same time.
+## Polyphony
+There are additional methods for generating polyphonic sounds using rectangular wave trains. One approach is to utilize pulse interleaving, where high and low states are rapidly switched between in such a way that the speaker cone does not fully extend or collapse. This allows for the creation of one or more intermediate states, effectively representing a complex summation of sine waves as a "stepped" rectangular wave. By employing enough intermediate states, polyphony can be achieved, giving the impression of multiple melodies playing simultaneously.
+
+Another method involves employing fast arpeggios. By playing notes in rapid succession, our brain can be tricked into perceiving them as being played simultaneously, even though they are actually being played one after the other. This creates the illusion of polyphony, as if multiple notes are being played at the same time.
+
+Both of these methods exploit the limitations of our perception to create the impression of polyphonic sounds using rectangular wave trains.
+
+## PFM, or Pulse Frequency Modulation, 
+is a modulation technique that involves altering the instantaneous frequency of individual pulses based on the current amplitude of the analog signal. In PFM, the pulse width remains constant while the frequency of the pulses is adjusted.
+
+The modulation process in PFM is achieved by varying the time interval between successive pulses, rather than changing the width of the pulses themselves. The frequency of the pulses is modified in proportion to the amplitude of the analog signal at that particular moment.
+
+By changing the frequency of the pulses while maintaining a constant pulse width, PFM allows for the representation of different amplitudes of the analog signal. This modulation technique is particularly useful in situations where it is desirable to keep the pulse width consistent, while dynamically adjusting the frequency to encode varying signal amplitudes. 
+
+## PWM, or Pulse Width Modulation, 
+is a modulation technique that involves maintaining a constant frequency of pulses while modulating their width. In PWM, the duration or width of the pulses is adjusted according to the amplitude of the analog signal being encoded.
+
+In PWM, the frequency of the pulses remains fixed, meaning that the time interval between successive pulses remains consistent. However, the width of each pulse is modulated based on the instantaneous amplitude of the analog signal. Higher amplitudes result in wider pulses, while lower amplitudes correspond to narrower pulses.
+
+By varying the pulse width while keeping the frequency constant, PWM allows for the representation of different signal amplitudes. This modulation technique is commonly used in various applications, such as controlling the speed of motors, regulating the intensity of LED lights, and audio signal synthesis.
+
+## PPM, or Pulse Position Modulation, 
+is a modulation technique where the position of a pulse is varied within a constant time slot to represent different signal values. In PPM, the timing or position of the pulses is adjusted based on the amplitude or value of the analog signal being encoded.
+
+In PPM, a fixed time slot is divided into multiple positions or intervals. The position of the pulse within the time slot is shifted based on the desired signal value. Higher amplitudes or values result in the pulse being positioned towards the beginning or earlier part of the time slot, while lower amplitudes correspond to the pulse being positioned towards the end or later part of the time slot.
+
+By varying the position of the pulse within the fixed time slot, PPM allows for the representation of different signal values. This modulation technique is used in various applications, including data transmission, remote control systems, and wireless communication, where accurate timing and positioning of pulses are crucial for decoding the transmitted information.
+
+## The PPM (Pin Pulse Method) 
+is a technique that enables the generation of two distinct frequencies simultaneously. It achieves this by manipulating the duty cycle of two different frequencies and carefully timing their pulses. 
+
+In PPM, the duty cycle of one frequency is significantly reduced to a level below 10%. This reduction ensures that the pulses of this frequency are very short compared to the total time interval. Simultaneously, another frequency is introduced with a similarly low duty cycle.
+
+By employing this method, the resulting pulses of the two frequencies are unlikely to overlap on the signal timeline. Although there might be occasional collisions, they occur infrequently. Consequently, our brain perceives two separate notes playing simultaneously.
+
+Through precise control of the duty cycles and timing of the pulses, PPM effectively creates a perceptible distinction between the two frequencies. This technique allows for the generation of unique musical tones or audio effects, enriching the auditory experience.
+
+## The Pulse Interleaving Method (PIM) 
+is an ingenious technique that takes advantage of the limitations of the medium to achieve a desired result. It operates by employing a specific high frequency that rapidly alternates between high and low states. This rapid alternation prevents the speaker cone from fully extending or collapsing. Instead, the cone remains in one or more intermediate states.
+
+By utilizing a sufficient number of intermediate states, the PIM can represent a complex summation of sine waves as a "stepped" rectangular wave. This unique representation effectively achieves polyphony, allowing multiple tones or notes to be produced simultaneously.
+
+In simpler terms, PIM exploits the properties of the speaker cone and manipulates a high-frequency signal in such a way that the cone doesn't move fully in or out, but rather stays partially in-between positions. By carefully controlling these intermediate positions, the technique is able to create a stepped waveform that combines various frequencies, resulting in the perception of multiple tones or notes playing at the same time. This innovative approach to audio synthesis opens up possibilities for creating richer and more complex sounds.
 
 
-more method for polyphonic sounds, using rectangular wave trains 
-- PFM; pulse frequency modulation,  changes the instantaneous frequency of individual pulses according to the current amplitude of the analog signal while keeping pulse width constant; 
-- PWM; pulse width modulation, instead, keeps frequency of pulses constant while modulating their width; 
-- PPM; pulse position modulation  — moving the position of the pulse within a constant time slot
-- PPM; Pin Pulse Method, involves reducing the duty cycle of one frequency to a very low level (below 10%), and then introducing another frequency also at a very low duty cycle. The resulting pulses will likely not collide on the signal timeline (and if they do, then not frequently), but the two different pulse trains will successfully produce two frequencies which can be discerned by our brain as two notes playing at the same time.
-- PIM; Pulse Interleaving Method. ...is ingenious ...the limit medium can be pushed...a special high frequency is used to between high and low states fast enough to not allow the speaker cone to fully extend or collapse and instead keep it in one or more in-between states. Given enough in-between states one can represent a complex sine wave summation as a "stepped" rectangular wave and effectively achieve polyphony. 
--PDM; is a form of modulation used to represent an analog signal with a binary signal. In a PDM signal, specific amplitude ...Like a PWM circuit, a PDM circuit drives a digital pulse train on a single digital pin, and a low-pass filter integrates the digital signal to produce an analog signal....Pulse-width modulation (PWM) is a special case of PDM where the switching frequency is fixed and all the pulses corresponding to one sample are contiguous in the digital signal. For a 50% voltage with a resolution of 8-bits, a PWM waveform will turn on for 128 clock cycles and then off for the remaining 128 cycles.....s a form of modulation used to represent an analog signal in the digital domain. In a PDM signal, specific amplitude values are not encoded into pulses as they would be in PCM or PWM. Instead it is the relative density of the pulses that corresponds to the analog signals amplitude....
+
+## Pulse Density Modulation (PDM) 
+is a method of converting analog signals into binary signals. Unlike other modulation techniques such as Pulse Code Modulation (PCM) or Pulse Width Modulation (PWM), PDM does not encode specific amplitude values into individual pulses. Instead, it conveys the analog signal by adjusting the density or number of pulses.
+
+In PDM, a digital pulse train is generated on a single digital pin, similar to how it is done in a PWM circuit. However, in PDM, the pulses undergo integration through a low-pass filter in order to reconstruct the original analog signal. This integration process converts the digital representation back into an analog signal.
+
+Pulse Width Modulation (PWM) is a specific type of PDM where the switching frequency remains constant, and the pulses corresponding to one sample are consecutive in the digital signal. For instance, in a PWM waveform with an 8-bit resolution and a 50% voltage level, the waveform will be turned on for 128 clock cycles and then turned off for the remaining 128 cycles.
+
+In summary, PDM is a modulation technique that represents analog signals in the digital domain by adjusting the pulse density, while PWM is a particular case of PDM that uses a fixed switching frequency and consecutive pulses for each sample.
+   
+ 
 
 
-"square" wave doesn't really look square; close zoom where the "instant" switches between high and low show actual time delay, and also the switching itself is so rapid that the signal isn't reaching the fully high or the fully low state. Without modulating that base (or "carrier" or "phantom") frequency, we modulate the pulse width with such precision that the signal (and speaker) are maintained at the maximum high, minimum low, or at several levels in between. ...solution transforms digital signal (a stream of bytes in memory) to analog signal (frequency- and amplitude-modulated wave shape which, even though it isn't, can be approximated to a complex sine wave), and also that it is capable of 5-bit sampling resolution, and that the underlying switching frequency is 22kHz.
+
+
+## "square" wave doesn't really look square; 
+close zoom where the "instant" switches between high and low show actual time delay, and also the switching itself is so rapid that the signal isn't reaching the fully high or the fully low state. Without modulating that base (or "carrier" or "phantom") frequency, we modulate the pulse width with such precision that the signal (and speaker) are maintained at the maximum high, minimum low, or at several levels in between. ...solution transforms digital signal (a stream of bytes in memory) to analog signal (frequency- and amplitude-modulated wave shape which, even though it isn't, can be approximated to a complex sine wave), and also that it is capable of 5-bit sampling resolution, and that the underlying switching frequency is 22kHz.
 
 at highest zoom one can see the carrier frequency wave shaking up and down. By switching high and low states very fast, the programmer is controlling how far up or how far down the signal goes. When zoomed out, the purpose of that shaking becomes obvious: we are building a secondary wave made of small rectangular waves, and that secondary wave is already within human hearing frequency (the wave crests are 4.5ms apart which approximates to 220Hz, that is the note A3). ....able to refine their designs to achieve 5-bit resolution (32 discreet levels) at 22kHz carrier frequency. ...also can adjust more than just frequency. RT.Synth uses a wave table to provide access to 8 different voices (shapes of waves), each of which also has their ADSR envelope defined. Interestingly enough, in addition to voices mimicking instruments like acoustic piano and banjo, Michael Mahon also included voices for triangle and... square wave. Here is how RT.Synth uses square waves to generate various instruments, including square waves!
 
