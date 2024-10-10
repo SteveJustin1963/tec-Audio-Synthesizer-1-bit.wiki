@@ -91,6 +91,86 @@ at highest zoom one can see the carrier frequency wave shaking up and down. By s
 
 see [Electric Duet](https://github.com/SteveJustin1963/tec-Audio-Synthesizer/blob/main/docs/Electric%20Duet.pdf)
 
+/////////////
+### poly mint
+Converting this C code to MINT presents some challenges due to the significant differences between the two languages and the hardware they typically run on. MINT is designed for minimal systems like the TEC-1 with a Z80 processor, which lacks floating-point operations and has limited memory. However, we can create a simplified version that captures the essence of generating a polyphonic sound. Here's an attempt to convert the core concepts to MINT:
+
+
+
+```mint
+// Simplified Polyphonic Sound Generator in MINT
+
+// Constants
+44100 r!  // Sample rate
+32767 a!  // Amplitude
+440 f1!   // Frequency 1
+660 f2!   // Frequency 2
+5000 d!   // Duration in milliseconds
+
+// Variables
+0 p1!     // Phase 1
+0 p2!     // Phase 2
+0 s!      // Sample
+
+// Calculate phase increments (simplified)
+f1 100 * r / i1!
+f2 100 * r / i2!
+
+// Generate sound
+:G
+  d r 1000 / * (  // Loop for duration
+    // Generate sample for frequency 1
+    p1 a * 100 / s!
+    
+    // Add sample for frequency 2
+    p2 a * 100 / s + s!
+    
+    // Output sample
+    s #F801 /O
+    
+    // Update phases
+    p1 i1 + 628 % p1!
+    p2 i2 + 628 % p2!
+  )
+;
+
+// Main program
+:M
+  `Generating polyphonic sound...` S /N
+  G
+  `Sound generation complete.` S /N
+;
+
+// Run the program
+M
+
+```
+
+This MINT code is a greatly simplified version of the original C program. Here are some key points about this conversion:
+
+1. We've simplified the math to use integer operations only, as MINT doesn't support floating-point math.
+
+2. Instead of using sine waves, we're using a simple linear approximation for the waveforms.
+
+3. The interleaving concept has been simplified to just adding the two frequencies together.
+
+4. We're using port 0xF801 for output, which is typically used for sound output on the TEC-1.
+
+5. The phase calculations use a simplified approach, wrapping around at 628 (which is an approximation of 2π * 100).
+
+6. The duration is set in milliseconds for easier integer math.
+
+7. We've removed the file output and instead directly output to the sound port.
+
+This code will produce a simple polyphonic sound, though it won't be as rich or accurate as the original C program. The sound quality will be limited by the TEC-1's hardware capabilities.
+
+To run this on a TEC-1:
+
+1. Enter the code into the MINT interpreter.
+2. Run the `M` function to start the sound generation.
+
+Note that this is a basic approximation and may need further adjustment based on the specific hardware characteristics of the TEC-1 and its sound output capabilities.
+///////////////////
 
 
 
