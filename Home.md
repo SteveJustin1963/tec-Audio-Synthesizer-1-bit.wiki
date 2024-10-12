@@ -23,7 +23,8 @@ The `main` function sets the duration of the polyphonic sound and calls the `gen
 
 ### Polyphonic Sound Generator
 
-```mint
+```
+// mint 2.0
 // Constants
 44100 r!  // Sample rate
 32767 a!  // Amplitude
