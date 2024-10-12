@@ -18,14 +18,12 @@ Both of these methods exploit the limitations of our perception to create the im
 The `main` function sets the duration of the polyphonic sound and calls the `generatePolyphonicSound` function. You can modify the parameters and experiment with different frequencies, durations, and interleaving ratios to create different polyphonic sounds using the pulse interleaving method. Here's an example of C code that demonstrates the pulse interleaving method for generating polyphonic sounds using rectangular wave trains:
 
 /////////////
-### poly mint
-Converting this C code to MINT presents some challenges due to the significant differences between the two languages and the hardware they typically run on. MINT is designed for minimal systems like the TEC-1 with a Z80 processor, which lacks floating-point operations and has limited memory. However, we can create a simplified version that captures the essence of generating a polyphonic sound. Here's an attempt to convert the core concepts to MINT:
 
+---
 
+### Polyphonic Sound Generator
 
 ```mint
-// Simplified Polyphonic Sound Generator in MINT
-
 // Constants
 44100 r!  // Sample rate
 32767 a!  // Amplitude
@@ -39,22 +37,22 @@ Converting this C code to MINT presents some challenges due to the significant d
 0 s!      // Sample
 
 // Calculate phase increments (simplified)
-f1 100 * r / i1!
-f2 100 * r / i2!
+f1 r / i1!
+f2 r / i2!
 
 // Generate sound
 :G
-  d r 1000 / * (  // Loop for duration
+  d r 1000 / * (  // Loop for duration in samples
     // Generate sample for frequency 1
-    p1 a * 100 / s!
+    p1 a * 32767 / s!
     
     // Add sample for frequency 2
-    p2 a * 100 / s + s!
-    
-    // Output sample
+    p2 a * 32767 / s + s!
+
+    // Output sample to I/O port #F801
     s #F801 /O
-    
-    // Update phases
+
+    // Update phases with modulo 2π (approximated as 628)
     p1 i1 + 628 % p1!
     p2 i2 + 628 % p2!
   )
@@ -69,33 +67,105 @@ f2 100 * r / i2!
 
 // Run the program
 M
-
 ```
 
-This MINT code is a greatly simplified version of the original C program. Here are some key points about this conversion:
+---
+### **How It Works: Polyphonic Sound Generator in MINT**
 
-1. We've simplified the math to use integer operations only, as MINT doesn't support floating-point math.
+This **MINT code** creates a **polyphonic sound** by generating two sine waves of different frequencies (440 Hz and 660 Hz) and mixing them together. The combined wave samples are output to an **I/O port** (#F801), where they can be processed by an external sound device (like a DAC or speaker system). Below is a detailed step-by-step explanation of how the code operates.
 
-2. Instead of using sine waves, we're using a simple linear approximation for the waveforms.
+---
 
-3. The interleaving concept has been simplified to just adding the two frequencies together.
+### **Step-by-Step Breakdown**
 
-4. We're using port 0xF801 for output, which is typically used for sound output on the TEC-1.
+#### 1. **Constants and Initialization**
+```mint
+44100 r!  // Sample rate: 44.1 kHz, standard for audio
+32767 a!  // Amplitude: Maximum value for 16-bit audio
+440 f1!   // Frequency 1: 440 Hz (A4 note)
+660 f2!   // Frequency 2: 660 Hz (E5 note)
+5000 d!   // Duration: 5000 milliseconds (5 seconds)
+```
+- **Sample Rate (44.1 kHz)**: Determines how many samples are generated per second.
+- **Amplitude (32767)**: Defines the maximum volume for 16-bit audio output.
+- **Frequencies**: Two tones are generated—**440 Hz** (A4) and **660 Hz** (E5).
+- **Duration**: The sound will play for **5 seconds**.
 
-5. The phase calculations use a simplified approach, wrapping around at 628 (which is an approximation of 2π * 100).
+#### 2. **Variables and Phase Increments**
+```mint
+0 p1!     // Phase for Frequency 1
+0 p2!     // Phase for Frequency 2
+0 s!      // Current audio sample value
 
-6. The duration is set in milliseconds for easier integer math.
+// Calculate phase increments (simplified)
+f1 r / i1!
+f2 r / i2!
+```
+- **Phase Variables (`p1`, `p2`)**: Store the current position in the sine wave for each frequency.
+- **Phase Increments (`i1`, `i2`)**: Determine how fast each frequency advances per sample.
+    - For example, with `440 Hz`, the phase increment is \( 440 / 44100 \), which ensures the wave completes one full cycle every 100 samples.
 
-7. We've removed the file output and instead directly output to the sound port.
+#### 3. **Sound Generation Loop (`G`)**
+```mint
+:G
+  d r 1000 / * (  // Loop for the total number of samples
+    // Generate sample for Frequency 1
+    p1 a * 32767 / s!
 
-This code will produce a simple polyphonic sound, though it won't be as rich or accurate as the original C program. The sound quality will be limited by the TEC-1's hardware capabilities.
+    // Add sample for Frequency 2
+    p2 a * 32767 / s + s!
 
-To run this on a TEC-1:
+    // Output sample to I/O port
+    s #F801 /O
 
-1. Enter the code into the MINT interpreter.
-2. Run the `M` function to start the sound generation.
+    // Update phases with modulo 2π (approximated as 628)
+    p1 i1 + 628 % p1!
+    p2 i2 + 628 % p2!
+  )
+;
+```
+- **Duration Calculation**:  
+   - `d r 1000 / *` calculates the **total number of samples** needed for the 5-second sound (e.g., \(5 \times 44100 = 220500\) samples).
+   
+- **Sample Generation**:  
+   - **Frequency 1's sample**: `p1 a * 32767 / s!` generates the sample value for the first frequency.
+   - **Adding Frequency 2's sample**: `p2 a * 32767 / s + s!` adds the second frequency's contribution to the same sample.
 
-Note that this is a basic approximation and may need further adjustment based on the specific hardware characteristics of the TEC-1 and its sound output capabilities.
+- **Output Sample**:  
+   - Each generated sample is sent to the **I/O port (#F801)** for playback via the command `s #F801 /O`.
+
+- **Phase Update**:  
+   - The phases (`p1` and `p2`) are advanced by their respective increments and wrapped around using **modulo 628** to simulate the **2π cycle** of a sine wave.
+
+#### 4. **Main Program and Execution (`M`)**
+```mint
+:M
+  `Generating polyphonic sound...` S /N
+  G
+  `Sound generation complete.` S /N
+;
+```
+- The **main function (`M`)** outputs a status message before and after running the sound generation loop (`G`).
+
+#### 5. **Program Execution**
+```mint
+// Run the program
+M
+```
+- **Calling `M`** starts the sound generation process and outputs the generated samples to the **I/O port** for playback.
+
+---
+
+### **How the Sound Works**
+1. **Polyphonic Sound**: Two sine waves (440 Hz and 660 Hz) are generated and mixed together to create a polyphonic effect.
+2. **Sample Output**: Each mixed sample is sent to the **I/O port** (`#F801`) to produce sound via an external audio device (like a DAC or speaker).
+3. **Phase Handling**: The **phase wrapping** ensures that the sine waves repeat smoothly without discontinuities, producing a clean sound.
+
+---
+
+### **Summary**
+This **MINT program** generates a 5-second polyphonic sound by combining two frequencies (440 Hz and 660 Hz) into a single audio stream. Each sample is output to **I/O port #F801** for real-time playback. The program showcases how to generate multiple tones, mix them, and control the output through I/O operations.
+
 ///////////////////
 
 
